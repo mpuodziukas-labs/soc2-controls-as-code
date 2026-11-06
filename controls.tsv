@@ -1,0 +1,14 @@
+control_id	tsc_id	sql_file	expected_clean	expected_planted
+CC1.4-TRAINING	CC1.4	controls/cc1_4_training.sql	0	3
+CC6.1-MFA	CC6.1	controls/cc6_1_mfa.sql	0	3
+CC6.2-PROVISION	CC6.2	controls/cc6_2_provision.sql	0	5
+CC6.3-REVIEW	CC6.3	controls/cc6_3_review.sql	0	2
+CC6.3-REMOVAL	CC6.3	controls/cc6_3_removal.sql	0	3
+CC6.6-PERIMETER	CC6.6	controls/cc6_6_perimeter.sql	0	2
+CC7.2-TRIAGE	CC7.2	controls/cc7_2_triage.sql	0	4
+CC7.3-DECLARE	CC7.3	controls/cc7_3_declare.sql	0	2
+CC7.4-POSTMORTEM	CC7.4	controls/cc7_4_postmortem.sql	0	3
+CC8.1-CHANGE	CC8.1	controls/cc8_1_change.sql	0	5
+CC9.2-VENDOR	CC9.2	controls/cc9_2_vendor.sql	0	3
+A1.2-BACKUP	A1.2	controls/a1_2_backup.sql	0	2
+A1.3-RESTORE	A1.3	controls/a1_3_restore.sql	0	2

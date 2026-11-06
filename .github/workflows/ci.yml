@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Shellcheck
+        run: shellcheck scripts/verify.sh
+      - name: Verify clean and planted evidence
+        run: bash scripts/verify.sh
+      - name: Mutation proof
+        run: bash scripts/verify.sh --selftest
+      - name: Unit tests
+        run: python -m pytest

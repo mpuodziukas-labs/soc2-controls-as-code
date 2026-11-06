@@ -1,0 +1,997 @@
+{
+  "assessment-results": {
+    "import-ap": {
+      "href": "controls.tsv"
+    },
+    "metadata": {
+      "last-modified": "2026-06-30T12:00:00Z",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "dataset",
+          "ns": "urn:soc2-controls-as-code",
+          "value": "planted"
+        },
+        {
+          "name": "synthetic",
+          "ns": "urn:soc2-controls-as-code",
+          "value": "true"
+        }
+      ],
+      "remarks": "Synthetic evidence. A mapping to SOC 2 criteria, not a SOC 2 report or attestation.",
+      "title": "SOC 2 controls as code: assessment results (SYNTHETIC evidence)",
+      "version": "1.0.0"
+    },
+    "results": [
+      {
+        "description": "One SQL query per control; the rows returned are the exceptions.",
+        "end": "2026-06-30T12:00:00Z",
+        "findings": [
+          {
+            "description": "Every active user completed security awareness training within the last 12 months; a new hire has 30 days from hire date.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC1.4"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "d781c15cc363928212777bd1e189b3d81df150efe923740df2bbae6ebf1c1d02"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "9aec7d74-f3ea-53ac-8d55-8aced208c134"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC1.4-TRAINING",
+              "type": "objective-id"
+            },
+            "title": "CC1.4-TRAINING: Staff are trained and kept competent in security duties",
+            "uuid": "7454e952-6888-5090-a33f-de4cc5a39823"
+          },
+          {
+            "description": "Every active user has multi-factor authentication enrolled and enabled.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.1"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2d66213a3acb94b5780c04cd29f3086f76b0917369a589ba3c8e48e33d273efe"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "39daf835-b295-5394-b728-75af8f6b5695"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC6.1-MFA",
+              "type": "objective-id"
+            },
+            "title": "CC6.1-MFA: Logical access is protected by strong authentication",
+            "uuid": "8800ad05-7133-5396-9e8b-04467c91521e"
+          },
+          {
+            "description": "Every access grant links to an approved request for the same user, approved by someone other than the grantee, before the grant was made.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "5"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2ad92d3c599169824b66e0e62a1feb8ec20c5e4a642d09cfcd5cebf724429f6f"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "f872c798-fc56-5f89-a5de-06ad75be4ae6"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC6.2-PROVISION",
+              "type": "objective-id"
+            },
+            "title": "CC6.2-PROVISION: Access is provisioned only after authorization",
+            "uuid": "daa66cb7-34c7-5f0f-aa3b-1b6bc3627acc"
+          },
+          {
+            "description": "Every system that has active grants has a completed access review within the last 100 days.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "5bcbdbd12c58c616859c32d90685ad42a1d3d0269ff65c9c17e27f1ff3f88eaa"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "eda0ca3a-3513-567a-a00a-3e2ab1f47633"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC6.3-REVIEW",
+              "type": "objective-id"
+            },
+            "title": "CC6.3-REVIEW: Access rights are reviewed against roles",
+            "uuid": "06cd23d7-515c-5e22-9770-43a4d90d26a0"
+          },
+          {
+            "description": "Every grant held by a terminated user is revoked within 24 hours of the termination time.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "19518564517490a13a61c1ff7a8e54755987130c070f1ac63e05aeefc391881b"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "994f7a24-9fb7-5ee9-8d87-fcc39a7ff706"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC6.3-REMOVAL",
+              "type": "objective-id"
+            },
+            "title": "CC6.3-REMOVAL: Access is removed when it is no longer needed",
+            "uuid": "cf1d3382-03bb-5f40-8fd0-3da08e299552"
+          },
+          {
+            "description": "Every high or critical perimeter alert is resolved within 7 days of being raised.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.6"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "f9cc8ea0c95936f8a8e0cf7432bb2c1cf76bb4272fa896efbf8f79fa60fda678"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "082ff12a-c62a-5e40-8c82-3f6dc8fe8ff9"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC6.6-PERIMETER",
+              "type": "objective-id"
+            },
+            "title": "CC6.6-PERIMETER: Threats from outside the system boundary are addressed",
+            "uuid": "330798c0-bd82-5d88-80e4-359ca4aef36a"
+          },
+          {
+            "description": "Every alert is triaged within its severity SLA: critical 1 hour, high 4 hours, medium 24 hours, low 72 hours.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "4"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "119fccbd33847e2df8b43879667cb4081ce58021ebf5c50082df0507928014d8"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "187c39c4-fd0f-5515-9c33-6346049e6d7e"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC7.2-TRIAGE",
+              "type": "objective-id"
+            },
+            "title": "CC7.2-TRIAGE: Anomalies and security events are monitored and acted on",
+            "uuid": "db4ea349-13bf-5177-8551-24af74fbc6ca"
+          },
+          {
+            "description": "Every alert that triage dispositioned as an incident has an incident record.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "606c397dbfebc4ca22137aad722996c300db28ca8ad9fd6a4ac53e0d98d60d39"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "cfaa451c-9530-593d-aa92-2cfdaae70217"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC7.3-DECLARE",
+              "type": "objective-id"
+            },
+            "title": "CC7.3-DECLARE: Security events are evaluated and recorded as incidents",
+            "uuid": "7588e3c9-7080-5879-b737-2819172414a0"
+          },
+          {
+            "description": "Every resolved incident has a postmortem recorded within 14 days of resolution.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.4"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2da11e0400ae4efd9206a0a1fd253261d2d220cf879d3b9537fff2505dd269dd"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "073e9d27-15dc-5247-b66c-094fb1f365f5"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC7.4-POSTMORTEM",
+              "type": "objective-id"
+            },
+            "title": "CC7.4-POSTMORTEM: Identified incidents are responded to and learned from",
+            "uuid": "6465829a-f83b-531e-833e-3b335e61908d"
+          },
+          {
+            "description": "Every production deploy links to a change with passing tests and an approval made before the deploy by someone other than the author.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC8.1"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "5"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "bacfd51528516bb1a36d3a17be0c5575fa01d03d99dc5207a0b02a8c51a9f07f"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "b1207cba-2afe-550c-a893-4967e50f373f"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC8.1-CHANGE",
+              "type": "objective-id"
+            },
+            "title": "CC8.1-CHANGE: Changes are authorized, tested and approved before release",
+            "uuid": "bff9c419-5971-528a-b4f7-63c57bec5262"
+          },
+          {
+            "description": "Every vendor has a risk review within the last 12 months.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC9.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "7a26b34c6f4f5ab1a811008fc4eae6ec9ce20c7092b57f2e7529377090a9a289"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "6e6b3306-29a3-55f6-9b1f-8bf3ce4ab675"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "CC9.2-VENDOR",
+              "type": "objective-id"
+            },
+            "title": "CC9.2-VENDOR: Vendors and business partners are assessed and monitored",
+            "uuid": "cf29b55d-68f2-5739-91ff-531d7bad6748"
+          },
+          {
+            "description": "Every system that requires backups has a successful backup within the last 36 hours.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "A1.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "13e2b183e4aa8635a3b8b14f9d49500dfc122a72327e990d962bfda644895e8e"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "ec80e73e-a416-5b04-a301-c4685246a849"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "A1.2-BACKUP",
+              "type": "objective-id"
+            },
+            "title": "A1.2-BACKUP: Backup and recovery infrastructure is maintained",
+            "uuid": "ab55e447-e484-55c8-b04e-5359cb828576"
+          },
+          {
+            "description": "Every system that requires backups has a passing restore test within the last 90 days.",
+            "props": [
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "A1.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "1a125c5782c2e5b9cd8f2bb1e9853944f209ef6bca172002250d6a05fe077816"
+              }
+            ],
+            "related-observations": [
+              {
+                "observation-uuid": "149657a4-8fdb-5610-9534-930071d4c147"
+              }
+            ],
+            "target": {
+              "status": {
+                "state": "not-satisfied"
+              },
+              "target-id": "A1.3-RESTORE",
+              "type": "objective-id"
+            },
+            "title": "A1.3-RESTORE: Recovery plan procedures are tested",
+            "uuid": "58bc75fa-d5c3-5bcb-8013-4eea3c470028"
+          }
+        ],
+        "observations": [
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC1.4-TRAINING returned 3 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC1.4-TRAINING"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC1.4"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "d781c15cc363928212777bd1e189b3d81df150efe923740df2bbae6ebf1c1d02"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: u010, u011, u012"
+              }
+            ],
+            "title": "CC1.4-TRAINING evidence query result",
+            "uuid": "9aec7d74-f3ea-53ac-8d55-8aced208c134"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC6.1-MFA returned 3 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.1-MFA"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.1"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2d66213a3acb94b5780c04cd29f3086f76b0917369a589ba3c8e48e33d273efe"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: u003, u004, u005"
+              }
+            ],
+            "title": "CC6.1-MFA evidence query result",
+            "uuid": "39daf835-b295-5394-b728-75af8f6b5695"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC6.2-PROVISION returned 5 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.2-PROVISION"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "5"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2ad92d3c599169824b66e0e62a1feb8ec20c5e4a642d09cfcd5cebf724429f6f"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: g0059, g0060, g0061, g0062, g0063"
+              }
+            ],
+            "title": "CC6.2-PROVISION evidence query result",
+            "uuid": "f872c798-fc56-5f89-a5de-06ad75be4ae6"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC6.3-REVIEW returned 2 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.3-REVIEW"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "5bcbdbd12c58c616859c32d90685ad42a1d3d0269ff65c9c17e27f1ff3f88eaa"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: github, slack"
+              }
+            ],
+            "title": "CC6.3-REVIEW evidence query result",
+            "uuid": "eda0ca3a-3513-567a-a00a-3e2ab1f47633"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC6.3-REMOVAL returned 3 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.3-REMOVAL"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "19518564517490a13a61c1ff7a8e54755987130c070f1ac63e05aeefc391881b"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: g0064, g0065, g0066"
+              }
+            ],
+            "title": "CC6.3-REMOVAL evidence query result",
+            "uuid": "994f7a24-9fb7-5ee9-8d87-fcc39a7ff706"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC6.6-PERIMETER returned 2 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.6-PERIMETER"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC6.6"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "f9cc8ea0c95936f8a8e0cf7432bb2c1cf76bb4272fa896efbf8f79fa60fda678"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: al0063, al0064"
+              }
+            ],
+            "title": "CC6.6-PERIMETER evidence query result",
+            "uuid": "082ff12a-c62a-5e40-8c82-3f6dc8fe8ff9"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC7.2-TRIAGE returned 4 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.2-TRIAGE"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "4"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "119fccbd33847e2df8b43879667cb4081ce58021ebf5c50082df0507928014d8"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: al0065, al0066, al0067, al0068"
+              }
+            ],
+            "title": "CC7.2-TRIAGE evidence query result",
+            "uuid": "187c39c4-fd0f-5515-9c33-6346049e6d7e"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC7.3-DECLARE returned 2 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.3-DECLARE"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "606c397dbfebc4ca22137aad722996c300db28ca8ad9fd6a4ac53e0d98d60d39"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: al0069, al0070"
+              }
+            ],
+            "title": "CC7.3-DECLARE evidence query result",
+            "uuid": "cfaa451c-9530-593d-aa92-2cfdaae70217"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC7.4-POSTMORTEM returned 3 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.4-POSTMORTEM"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC7.4"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2da11e0400ae4efd9206a0a1fd253261d2d220cf879d3b9537fff2505dd269dd"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: inc011, inc012, inc013"
+              }
+            ],
+            "title": "CC7.4-POSTMORTEM evidence query result",
+            "uuid": "073e9d27-15dc-5247-b66c-094fb1f365f5"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC8.1-CHANGE returned 5 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC8.1-CHANGE"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC8.1"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "5"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "bacfd51528516bb1a36d3a17be0c5575fa01d03d99dc5207a0b02a8c51a9f07f"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: d0051, d0052, d0053, d0054, d0055"
+              }
+            ],
+            "title": "CC8.1-CHANGE evidence query result",
+            "uuid": "b1207cba-2afe-550c-a893-4967e50f373f"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for CC9.2-VENDOR returned 3 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC9.2-VENDOR"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "CC9.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "3"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "7a26b34c6f4f5ab1a811008fc4eae6ec9ce20c7092b57f2e7529377090a9a289"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: v009, v010, v011"
+              }
+            ],
+            "title": "CC9.2-VENDOR evidence query result",
+            "uuid": "6e6b3306-29a3-55f6-9b1f-8bf3ce4ab675"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for A1.2-BACKUP returned 2 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "A1.2-BACKUP"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "A1.2"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "13e2b183e4aa8635a3b8b14f9d49500dfc122a72327e990d962bfda644895e8e"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: aws, github"
+              }
+            ],
+            "title": "A1.2-BACKUP evidence query result",
+            "uuid": "ec80e73e-a416-5b04-a301-c4685246a849"
+          },
+          {
+            "collected": "2026-06-30T12:00:00Z",
+            "description": "Query for A1.3-RESTORE returned 2 exception rows over planted synthetic evidence.",
+            "methods": [
+              "TEST"
+            ],
+            "props": [
+              {
+                "name": "control-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "A1.3-RESTORE"
+              },
+              {
+                "name": "tsc-id",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "A1.3"
+              },
+              {
+                "name": "exception-count",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "2"
+              },
+              {
+                "name": "evidence-query-sha256",
+                "ns": "urn:soc2-controls-as-code",
+                "value": "1a125c5782c2e5b9cd8f2bb1e9853944f209ef6bca172002250d6a05fe077816"
+              }
+            ],
+            "relevant-evidence": [
+              {
+                "description": "First exception resource ids: aws, postgres"
+              }
+            ],
+            "title": "A1.3-RESTORE evidence query result",
+            "uuid": "149657a4-8fdb-5610-9534-930071d4c147"
+          }
+        ],
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "CC1.4-TRAINING"
+                },
+                {
+                  "control-id": "CC6.1-MFA"
+                },
+                {
+                  "control-id": "CC6.2-PROVISION"
+                },
+                {
+                  "control-id": "CC6.3-REVIEW"
+                },
+                {
+                  "control-id": "CC6.3-REMOVAL"
+                },
+                {
+                  "control-id": "CC6.6-PERIMETER"
+                },
+                {
+                  "control-id": "CC7.2-TRIAGE"
+                },
+                {
+                  "control-id": "CC7.3-DECLARE"
+                },
+                {
+                  "control-id": "CC7.4-POSTMORTEM"
+                },
+                {
+                  "control-id": "CC8.1-CHANGE"
+                },
+                {
+                  "control-id": "CC9.2-VENDOR"
+                },
+                {
+                  "control-id": "A1.2-BACKUP"
+                },
+                {
+                  "control-id": "A1.3-RESTORE"
+                }
+              ]
+            }
+          ]
+        },
+        "start": "2026-06-30T12:00:00Z",
+        "title": "Control test results, planted dataset",
+        "uuid": "01a4251b-c73e-5e5a-8d38-69a591ae1c5a"
+      }
+    ],
+    "uuid": "25b70ad8-1608-50b0-a6a4-60aa0533060f"
+  }
+}
