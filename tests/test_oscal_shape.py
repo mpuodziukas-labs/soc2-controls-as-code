@@ -104,11 +104,13 @@ def _load(out_dir):
 
 @pytest.mark.parametrize("name", ["clean", "planted"])
 def test_oscal_shape_valid(name, results):
+    # covers: R9
     assert validate(_load(results[name]), load_controls()) == []
 
 
 @pytest.mark.parametrize("name", ["clean", "planted"])
 def test_oscal_content_matches_controls(name, results):
+    # covers: R9
     doc = _load(results[name])["assessment-results"]["results"][0]
     counts = read_counts(results[name])
     by_id = {c["control_id"]: c for c in load_controls()}
@@ -123,6 +125,7 @@ def test_oscal_content_matches_controls(name, results):
 
 
 def test_oscal_marks_synthetic(results):
+    # covers: R9
     doc = _load(results["planted"])["assessment-results"]
     props = _props(doc["metadata"])
     assert props["synthetic"] == "true"
@@ -131,6 +134,7 @@ def test_oscal_marks_synthetic(results):
 
 
 def test_validator_rejects_broken_documents(results):
+    # covers: R9
     good = _load(results["planted"])
     controls = load_controls()
     assert validate(good, controls) == []

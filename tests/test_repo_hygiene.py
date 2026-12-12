@@ -16,6 +16,7 @@ def _text_files():
 
 
 def test_no_em_dashes_anywhere():
+    # covers: R11
     files = list(_text_files())
     assert files
     bad = [str(p.relative_to(ROOT)) for p in files if EM_DASH in p.read_text(encoding="utf-8")]
@@ -23,6 +24,7 @@ def test_no_em_dashes_anywhere():
 
 
 def test_readme_has_required_sections():
+    # covers: R11
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     for needle in ("synthetic evidence; a mapping to SOC 2 criteria, not a SOC 2 report or attestation",
                    "Inspired by", "strongdm/comply", "getprobo/probo", "turbot/steampipe",
@@ -32,6 +34,7 @@ def test_readme_has_required_sections():
 
 
 def test_readme_table_matches_controls_and_counts():
+    # covers: R11
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     n = len(CONTROLS)
     for c in CONTROLS:
@@ -44,6 +47,7 @@ def test_readme_table_matches_controls_and_counts():
 
 
 def test_readme_plain_and_portable():
+    # covers: R11
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     for needle in ("/" + "Users/", "/private/", "/tmp/", "C:\\"):
         assert needle not in text
@@ -51,6 +55,7 @@ def test_readme_plain_and_portable():
 
 
 def test_license_and_ci_present():
+    # covers: R11
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "MIT License" in lic and "Michael Puodziukas" in lic and "2026" in lic
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
@@ -58,6 +63,7 @@ def test_license_and_ci_present():
 
 
 def test_checked_in_examples_match_fresh_output(tmp_path):
+    # covers: R10
     ev = generate(tmp_path / "ev")
     for name in ("clean", "planted"):
         out = run_controls(ev / f"{name}.db", tmp_path / name)
