@@ -17,8 +17,8 @@ case "$MODE" in
   *) echo "usage: verify.sh [--selftest]" >&2; exit 2 ;;
 esac
 
-TMP=$(mktemp -d)
-trap 'rm -rf "${TMP:?}"' EXIT
+TMP=$(mktemp -d "${TMPDIR:-/tmp}/soc2.XXXXXX")
+trap 'rm -rf "${TMP:?}" || true' EXIT
 
 build_dbs() {
   python3 -P "$ROOT/gen_evidence.py" --seed "$SEED" --out "$TMP/db" >/dev/null
