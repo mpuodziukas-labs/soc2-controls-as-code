@@ -12,3 +12,6 @@ mutants:
 
 regen:
 	$(PYTHON) -P scripts/run_all.py examples
+
+.PHONY: selftest
+selftest: mutants  ## planted-bug run: every planted bug must be caught
