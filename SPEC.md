@@ -48,13 +48,13 @@ Each requirement has one ID and names the command whose output decides it. A tes
 
 ## Failure modes (pre-mortem)
 
-| cause | check |
-|---|---|
-| a control query can never return a row | the mutation check (R4) and the planted counts (R3) |
-| a runner that matches no controls reports green | empty-list test (R7) |
-| a README number drifts from the data | table and count test (R11) |
-| an example goes stale | byte comparison against a fresh run (R10) |
-| a requirement is added with no test | `tests/test_spec_trace.py` fails naming it (R14) |
+| command | cause | check |
+|---|---|---|
+| `bash scripts/verify.sh --selftest` | a control query can never return a row | the mutation check (R4) and the planted counts (R3) |
+| `python3 -m pytest -k test_runner_fails` | a runner that matches no controls reports green | empty-list test (R7) |
+| `python3 -m pytest tests/test_repo_hygiene.py` | a README number drifts from the data | table and count test (R11) |
+| `python3 -m pytest -k test_checked_in_examples` | an example goes stale | byte comparison against a fresh run (R10) |
+| `python3 -m pytest tests/test_spec_trace.py` | a requirement is added with no test | `tests/test_spec_trace.py` fails naming it (R14) |
 
 ## Traceability
 
