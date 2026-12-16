@@ -8,6 +8,8 @@ All evidence is synthetic. A seeded generator produces a clean dataset and a cop
 
 The requirements are in `SPEC.md`; `python3 tools/spec_trace.py --table` prints the test that covers each one.
 
+## Honesty Statement
+
 All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data, fails on the planted exceptions with the expected counts, and is caught by the mutation check. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation. See Limitations.
 
 ## Quickstart
