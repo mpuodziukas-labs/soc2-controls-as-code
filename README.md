@@ -6,7 +6,7 @@ Each SOC 2 control here is one SQL query over an evidence store. The query retur
 
 All evidence is synthetic. A seeded generator produces a clean dataset and a copy of it with a fixed set of planted exceptions.
 
-## Honesty Statement
+The requirements are in `SPEC.md`; `python3 tools/spec_trace.py --table` prints the test that covers each one.
 
 All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data, fails on the planted exceptions with the expected counts, and is caught by the mutation check. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation. See Limitations.
 
@@ -20,12 +20,12 @@ make test
 
 - Every control passes on clean data (0 exceptions on 13 of 13 controls).
 - Every control fails on planted data, with exactly the expected number of exceptions (39 planted exceptions in total).
-- Every control can fail. The mutation check weakens each query so it always returns zero rows and confirms verification turns red for that control: `controls killed 13/13`.
+- Each control turns red when its query is replaced by one that always returns zero rows. The mutation check does this per control and confirms verification fails for that control: `controls killed 13/13`.
 - The OSCAL document has the fields it claims, checked by a shape test, and carries the exception count and the SHA-256 of the exact query that produced each finding.
 
-## Run it in 60 seconds
+## Running the controls
 
-Needs Python 3.9 or newer (standard library only), Bash, and `pytest` for the tests. `shellcheck` is optional.
+Needs Python 3.9 or newer (standard library only), Bash, and `pytest` for the tests. `shellcheck` is optional. Timed once on one laptop, `verify.sh` took 0.2 s and `verify.sh --selftest` 1.0 s, so the commands below fit well inside 60 seconds.
 
 ```
 python3 gen_evidence.py --seed 7 --out build
@@ -84,7 +84,9 @@ The mutation check (`bash scripts/verify.sh --selftest`) copies the controls to 
 
 `assessment-results.json` follows the OSCAL assessment-results layout for the fields used here: metadata, `import-ap`, one result with `reviewed-controls`, one observation and one finding per control. A finding's `target.status.state` is `satisfied` or `not-satisfied`. Properties carry the control id, TSC id, exception count and the SHA-256 of the query file. UUIDs are derived from the dataset and query hash, and timestamps come from the dataset's as-of date, so output is reproducible. The shape test checks the subset this project emits; it is not the full NIST schema.
 
-## Limitations
+## Limits
+
+All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data, fails on the planted exceptions with the expected counts, and is caught by the mutation check. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation.
 
 In short: synthetic evidence; a mapping to SOC 2 criteria, not a SOC 2 report or attestation. Passing these queries says nothing about a real organization. A real audit needs real evidence, a defined scope, and an independent auditor. The rules and thresholds (24 hours, 90 days and so on) are illustrative choices, not requirements taken from the criteria.
 
