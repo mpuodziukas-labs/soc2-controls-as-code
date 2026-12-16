@@ -2,7 +2,25 @@
 
 [![CI](https://github.com/mpuodziukas-labs/soc2-controls-as-code/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/soc2-controls-as-code/actions/workflows/ci.yml)
 
-Each SOC 2 control here is one SQL query over an evidence store. The query returns the exceptions: one row per failing resource. Zero rows means the control is satisfied. A Bash script builds the evidence, runs every query and checks the result, and a Python runner writes a pass/fail report and an OSCAL assessment-results JSON document.
+<!-- if-then:begin sha=9cdf27bd -->
+Fails when any control query's exception count differs from the planted count.
+
+| if | then | expect |
+|---|---|---|
+| you want to see clean evidence at zero exceptions with the planted counts matching; no exit 1 demo exists, so this is verify with exit 0 | run `bash scripts/verify.sh` | exit 0, last lines below |
+
+```text
+verify: GREEN clean 0 exceptions on 13/13 controls; planted counts match on 13/13
+```
+
+| caught | limit |
+|---|---|
+| verify GREEN; clean 0 exceptions on 13/13 controls; planted counts match on 13/13 | Evidence is synthetic and the output is a mapping, not an audit opinion; thresholds are illustrative. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
+
+Each SOC 2 control here is one SQL query over an evidence store. The query returns the exceptions: one row per failing resource. Zero rows means the control is satisfied. A Bash script builds the evidence, runs every query and checks the result. A Python runner writes a pass/fail report and an OSCAL assessment-results JSON document.
 
 All evidence is synthetic. A seeded generator produces a clean dataset and a copy of it with a fixed set of planted exceptions.
 
@@ -10,7 +28,7 @@ The requirements are in `SPEC.md`; `python3 tools/spec_trace.py --table` prints 
 
 ## Honesty Statement
 
-All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data, fails on the planted exceptions with the expected counts, and is caught by the mutation check. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation. See Limitations.
+All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data and fails on the planted exceptions with the expected counts. The mutation check catches each control query. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation. See Limitations.
 
 ## Quickstart
 
@@ -23,7 +41,7 @@ make test
 - Every control passes on clean data (0 exceptions on 13 of 13 controls).
 - Every control fails on planted data, with exactly the expected number of exceptions (39 planted exceptions in total).
 - Each control turns red when its query is replaced by one that always returns zero rows. The mutation check does this per control and confirms verification fails for that control: `controls killed 13/13`.
-- The OSCAL document has the fields it claims, checked by a shape test, and carries the exception count and the SHA-256 of the exact query that produced each finding.
+- The OSCAL document has the fields it claims, checked by a shape test. It carries the exception count and the SHA-256 of the exact query that produced each finding.
 
 ## Running the controls
 
@@ -63,15 +81,15 @@ Mapping: criterion id per AICPA TSC 2017 (revised points of focus 2022); titles 
 
 Each file in `controls/` starts with a header giving the control id, TSC id, a paraphrased title, the rule and the mapping note. `controls.tsv` lists `control_id`, `tsc_id`, `sql_file`, `expected_clean` (always 0) and `expected_planted`.
 
-Where the mapping is a judgment call: restore testing is placed under A1.3 (recovery plan testing) and backup freshness under A1.2; training is placed under CC1.4 (commitment to competence); access review is placed under CC6.3 (role-based access and its review).
+Where the mapping is a judgment call: restore testing is placed under A1.3 (recovery plan testing) and backup freshness under A1.2. Training is placed under CC1.4 (commitment to competence). Access review is placed under CC6.3 (role-based access and its review).
 
 ## Proof of detection
 
-Planted data is the clean data plus a fixed set of exceptions added by `plant()` in `gen_evidence.py`, for example a deploy with no change record, a grant approved by its own grantee, a perimeter alert open for 12 days, and a restore test older than 90 days. The counts per control do not depend on the seed, and a test checks that with a second seed.
+Planted data is the clean data plus a fixed set of exceptions added by `plant()` in `gen_evidence.py`. Examples are a deploy with no change record and a grant approved by its own grantee. Others are a perimeter alert open for 12 days and a restore test older than 90 days. The counts per control do not depend on the seed, and a test checks that with a second seed.
 
-The clean data also holds boundary cases that must stay compliant, such as a revocation at exactly 24 hours, a triage at exactly the SLA, and a postmortem at exactly 14 days. They show the comparisons are strict where the rule says "within".
+The clean data also holds boundary cases that must stay compliant. Examples are a revocation at exactly 24 hours, a triage at exactly the SLA, and a postmortem at exactly 14 days. They show the comparisons are strict where the rule says "within".
 
-The mutation check (`bash scripts/verify.sh --selftest`) copies the controls to a temporary directory and, one control at a time, wraps the query so it returns no rows (equivalent to adding `AND 1=0`). It requires the mutant to run without error, requires verification to fail for that control, and requires no other control to be disturbed. A mutant that fails to run is not counted as killed. The result is printed as `controls killed 13/13`.
+The mutation check (`bash scripts/verify.sh --selftest`) copies the controls to a temporary directory. One control at a time, it wraps the query so it returns no rows (equivalent to adding `AND 1=0`). It requires the mutant to run without error, requires verification to fail for that control, and requires no other control to be disturbed. A mutant that fails to run is not counted as killed. The result is printed as `controls killed 13/13`.
 
 ## Files
 
@@ -88,7 +106,7 @@ The mutation check (`bash scripts/verify.sh --selftest`) copies the controls to 
 
 ## Limits
 
-All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data, fails on the planted exceptions with the expected counts, and is caught by the mutation check. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation.
+All evidence is synthetic, produced by a seeded generator. The results show that each control query passes on the clean data and fails on the planted exceptions with the expected counts. The mutation check catches each control query. They do not show that any real organization meets a SOC 2 criterion, and nothing here is an attestation.
 
 In short: synthetic evidence; a mapping to SOC 2 criteria, not a SOC 2 report or attestation. Passing these queries says nothing about a real organization. A real audit needs real evidence, a defined scope, and an independent auditor. The rules and thresholds (24 hours, 90 days and so on) are illustrative choices, not requirements taken from the criteria.
 

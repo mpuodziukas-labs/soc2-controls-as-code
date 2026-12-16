@@ -1,0 +1,4 @@
+framework	control_id	gate	title
+NIST-800-53r5	CA-2	verify	Control Assessments
+NIST-800-53r5	SA-11(7)	selftest	Verify Scope of Testing and Evaluation
+NIST-800-53r5	SA-11	test	Developer Testing and Evaluation
